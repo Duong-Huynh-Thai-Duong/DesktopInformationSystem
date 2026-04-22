@@ -106,6 +106,10 @@ namespace DesktopInformationSystem
         private void CmbRole_SelectedIndexChanged(object sender, EventArgs e)
         {
             HideAllSpecialFields(); // Clear previous fields to prevent data entry overlap
+            if (cmbRole.SelectedItem == null)
+            {
+                return;
+            }
             string selectedRole = cmbRole.SelectedItem.ToString();
 
             // Dynamically reveal only the specific input controls required for the newly selected Role
